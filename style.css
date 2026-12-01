@@ -1329,3 +1329,63 @@ footer p {
 .rsvp-reminder strong {
   color: #9870a8;
 }
+
+/* =========================================
+   BACKGROUND MUSIC BUTTON
+   ========================================= */
+
+.music-toggle {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9999;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid #dfc9b9;
+  border-radius: 50%;
+
+  background: rgba(255, 248, 244, 0.95);
+  color: #9870a8;
+
+  font-size: 23px;
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(80, 50, 60, 0.15);
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.music-toggle:hover {
+  transform: scale(1.1);
+  background: #f7eee9;
+}
+
+.music-toggle.playing {
+  animation: musicPulse 2s infinite;
+}
+
+@keyframes musicPulse {
+  0%,
+  100% {
+    box-shadow: 0 4px 12px rgba(80, 50, 60, 0.15);
+  }
+
+  50% {
+    box-shadow: 0 4px 18px rgba(152, 112, 168, 0.4);
+  }
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+  .music-toggle {
+    right: 15px;
+    bottom: 15px;
+    width: 44px;
+    height: 44px;
+    font-size: 21px;
+  }
+}

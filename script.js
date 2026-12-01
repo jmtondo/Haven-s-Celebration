@@ -26,7 +26,9 @@ function updateCountdown() {
   }
 
   const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60));
+  const hours = Math.floor(
+    (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+  );
   const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
   const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
@@ -39,12 +41,81 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* 2. GOOGLE SHEETS CONNECTION */
+/* 2. BACKGROUND MUSIC */
+
+const backgroundMusic = document.getElementById("background-music");
+const musicToggle = document.getElementById("music-toggle");
+
+let musicStarted = false;
+
+if (backgroundMusic) {
+  backgroundMusic.volume = 0.3;
+  backgroundMusic.loop = true;
+}
+
+function updateMusicButton() {
+  if (!backgroundMusic || !musicToggle) return;
+
+  if (!backgroundMusic.paused) {
+    musicToggle.textContent = "♫";
+    musicToggle.classList.add("playing");
+    musicToggle.setAttribute("aria-label", "Pause background music");
+    musicToggle.title = "Pause background music";
+  } else {
+    musicToggle.textContent = "♪";
+    musicToggle.classList.remove("playing");
+    musicToggle.setAttribute("aria-label", "Play background music");
+    musicToggle.title = "Play background music";
+  }
+}
+
+function startBackgroundMusic() {
+  if (!backgroundMusic) return;
+
+  const playPromise = backgroundMusic.play();
+
+  if (playPromise !== undefined) {
+    playPromise
+      .then(function () {
+        musicStarted = true;
+        updateMusicButton();
+      })
+      .catch(function (error) {
+        console.warn("Background music could not start:", error);
+        updateMusicButton();
+      });
+  } else {
+    musicStarted = true;
+    updateMusicButton();
+  }
+}
+
+function pauseBackgroundMusic() {
+  if (!backgroundMusic) return;
+
+  backgroundMusic.pause();
+  updateMusicButton();
+}
+
+// Music button: Play or pause.
+if (musicToggle && backgroundMusic) {
+  musicToggle.addEventListener("click", function () {
+    if (backgroundMusic.paused) {
+      startBackgroundMusic();
+    } else {
+      pauseBackgroundMusic();
+    }
+  });
+
+  updateMusicButton();
+}
+
+/* 3. GOOGLE SHEETS CONNECTION */
 
 const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbz355E6_PruanPR-pal5mABhu936BaY20-66ViJmJzI4JkI_cm-FgxMX_zfbxgXt2x8Dg/exec";
 
-/* 3. STANDARD INVITATION ACCESS */
+/* 4. STANDARD INVITATION ACCESS */
 
 // Both Events:
 // https://havens-invitation.netlify.app/?access=both
@@ -73,7 +144,7 @@ const rsvpForm = document.getElementById("rsvp-form");
 const rsvpMessage = document.getElementById("rsvp-message");
 const guestCountInput = document.getElementById("guest-count");
 
-/* 4. APPLY INVITATION ACCESS */
+/* 5. APPLY INVITATION ACCESS */
 
 function showInvitationError(message) {
   if (rsvpMessage) {
@@ -168,7 +239,7 @@ function applyInvitationAccess() {
 
 applyInvitationAccess();
 
-/* 5. GOOGLE SHEETS RSVP SUBMISSION */
+/* 6. GOOGLE SHEETS RSVP SUBMISSION */
 
 if (rsvpForm) {
   rsvpForm.addEventListener("submit", async function (event) {
@@ -267,7 +338,7 @@ if (rsvpForm) {
   });
 }
 
-/* 6. SMOOTH NAVIGATION */
+/* 7. SMOOTH NAVIGATION */
 
 const navigationLinks = document.querySelectorAll(".navbar nav a");
 
@@ -285,13 +356,13 @@ navigationLinks.forEach(function (link) {
   });
 });
 
-/* 7. WELCOME ANIMATION */
+/* 8. WELCOME ANIMATION */
 
 window.addEventListener("load", function () {
   console.log("Welcome to Haven Elise A. Reyes's Princess Celebration! ♡");
 });
 
-/* 8. CASTLE ENTRANCE ANIMATION */
+/* 9. CASTLE ENTRANCE ANIMATION */
 
 const enterButton = document.getElementById("enter-castle");
 const castleIntro = document.getElementById("castle-intro");
@@ -301,7 +372,12 @@ if (enterButton && castleIntro && castleEntrance) {
   enterButton.addEventListener("click", function () {
     enterButton.disabled = true;
 
-    // Open the castle doors.
+    // Start the background music as the castle doors open.
+    if (backgroundMusic && !musicStarted) {
+      startBackgroundMusic();
+    }
+
+    // Open the castle doors immediately.
     castleEntrance.classList.add("castle-doors-open");
 
     // Hide the introduction after the animation.
