@@ -1308,3 +1308,24 @@ footer p {
     display: none;
   }
 }
+
+/* RSVP GUEST REMINDER */
+.rsvp-reminder {
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 18px 22px;
+  background: #f7eee9;
+  border: 1px solid #dfc9b9;
+  border-radius: 14px;
+  color: #725d58;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.rsvp-reminder p {
+  margin: 5px 0;
+}
+
+.rsvp-reminder strong {
+  color: #9870a8;
+}

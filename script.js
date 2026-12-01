@@ -22,14 +22,11 @@ function updateCountdown() {
     if (countdownContainer) {
       countdownContainer.innerHTML = "<h3>It's Haven's Special Day! 🎂</h3>";
     }
-
     return;
   }
 
   const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor(
-    (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
-  );
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60));
   const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
   const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
@@ -47,36 +44,38 @@ setInterval(updateCountdown, 1000);
 const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbz355E6_PruanPR-pal5mABhu936BaY20-66ViJmJzI4JkI_cm-FgxMX_zfbxgXt2x8Dg/exec";
 
-/* 3. INVITATION CODE VALIDATION */
+/* 3. STANDARD INVITATION ACCESS */
 
-// Get the invitation code from the website URL.
-// Example: yourwebsite.com/?code=HAVEN001
+// Both Events:
+// https://havens-invitation.netlify.app/?access=both
+
+// Reception Only:
+// https://havens-invitation.netlify.app/?access=reception
 
 const urlParameters = new URLSearchParams(window.location.search);
-const invitationCode = (urlParameters.get("code") || "").trim();
 
-let invitationIsValid = false;
-let maximumGuests = 0;
-let invitationAccess = "";
+const accessParameter = (urlParameters.get("access") || "")
+  .trim()
+  .toLowerCase();
+
+const invitationIsValid = ["both", "reception"].includes(accessParameter);
+
+const invitationAccess =
+  accessParameter === "both"
+    ? "Both"
+    : accessParameter === "reception"
+      ? "Reception Only"
+      : "";
+
+const MAXIMUM_GUESTS = 2;
 
 const rsvpForm = document.getElementById("rsvp-form");
 const rsvpMessage = document.getElementById("rsvp-message");
 const guestCountInput = document.getElementById("guest-count");
 
-// Prevent RSVP submission until the invitation is validated.
-if (rsvpForm) {
-  const submitButton = rsvpForm.querySelector(
-    'button[type="submit"], input[type="submit"]',
-  );
-
-  if (submitButton) {
-    submitButton.disabled = true;
-  }
-}
+/* 4. APPLY INVITATION ACCESS */
 
 function showInvitationError(message) {
-  invitationIsValid = false;
-
   if (rsvpMessage) {
     rsvpMessage.textContent = message;
   }
@@ -91,56 +90,65 @@ function showInvitationError(message) {
     }
   }
 
-  console.error("Invitation validation:", message);
+  console.error("Invitation access:", message);
 }
 
-// Handle the response from Google Apps Script.
-window.handleInvitationValidation = function (result) {
-  if (!result || !result.success) {
+function applyInvitationAccess() {
+  if (!invitationIsValid) {
     showInvitationError(
-      result?.message || "Your invitation could not be verified.",
+      "Please open the correct invitation link to access the RSVP.",
     );
     return;
   }
 
-  const accessType = String(result.accessType || "").trim();
-
-  if (!["Both", "Reception Only"].includes(accessType)) {
-    showInvitationError("Your invitation has an invalid access type.");
-    return;
-  }
-
-  const maxGuests = Number(result.maxGuests);
-
-  if (!Number.isInteger(maxGuests) || maxGuests < 1) {
-    showInvitationError("Your invitation has an invalid guest limit.");
-    return;
-  }
-
-  // Save the validated invitation information.
-  invitationIsValid = true;
-  maximumGuests = maxGuests;
-  invitationAccess = accessType;
-
-  // Apply the maximum number of guests allowed.
+  // Set the guest limit.
   if (guestCountInput) {
-    guestCountInput.max = maximumGuests;
+    guestCountInput.max = MAXIMUM_GUESTS;
+    guestCountInput.min = 1;
   }
 
-  // Show or hide event details depending on invitation access.
+  // Hide baptism-related content for reception-only guests.
   const baptismElements = document.querySelectorAll(
     '[data-event-access="baptism"]',
   );
 
   baptismElements.forEach(function (element) {
-    if (invitationAccess === "Reception Only") {
-      element.style.display = "none";
-    } else {
-      element.style.display = "";
-    }
+    element.style.display = invitationAccess === "Reception Only" ? "none" : "";
   });
 
-  // Enable RSVP submission after successful validation.
+  // Update the hero heading.
+  const heroHeading = document.querySelector(".hero-content h2");
+
+  if (heroHeading) {
+    heroHeading.textContent =
+      invitationAccess === "Reception Only"
+        ? "1st Birthday Celebration"
+        : "1st Birthday & Holy Baptism";
+  }
+
+  // Update the celebration section heading.
+  const celebrationHeading = document.querySelector("#celebration h2");
+
+  if (celebrationHeading) {
+    celebrationHeading.textContent =
+      invitationAccess === "Reception Only"
+        ? "A Beautiful Birthday Celebration"
+        : "Two Beautiful Celebrations";
+  }
+
+  // Update the details section description.
+  const detailsDescription = document.querySelector(
+    "#details .section-heading > p:last-child",
+  );
+
+  if (detailsDescription) {
+    detailsDescription.textContent =
+      invitationAccess === "Reception Only"
+        ? "Join us for a special birthday celebration."
+        : "Two beautiful celebrations, one unforgettable day.";
+  }
+
+  // Enable RSVP after checking the access parameter.
   if (rsvpForm) {
     const submitButton = rsvpForm.querySelector(
       'button[type="submit"], input[type="submit"]',
@@ -155,79 +163,50 @@ window.handleInvitationValidation = function (result) {
     rsvpMessage.textContent = "";
   }
 
-  console.log("Invitation successfully validated.");
-  console.log("Access type:", invitationAccess);
-  console.log("Maximum guests:", maximumGuests);
-};
-
-// Check whether an invitation code exists.
-if (!invitationCode) {
-  showInvitationError(
-    "Please open your personal invitation link to access the RSVP.",
-  );
-} else {
-  // Request invitation validation from Google Apps Script.
-  const validationScript = document.createElement("script");
-
-  validationScript.src =
-    GOOGLE_SCRIPT_URL +
-    "?code=" +
-    encodeURIComponent(invitationCode) +
-    "&callback=handleInvitationValidation";
-
-  validationScript.onerror = function () {
-    showInvitationError(
-      "Unable to verify your invitation. Please refresh and try again.",
-    );
-  };
-
-  document.body.appendChild(validationScript);
+  console.log("Invitation access applied:", invitationAccess);
 }
 
-/* 4. GOOGLE SHEETS RSVP SUBMISSION */
+applyInvitationAccess();
+
+/* 5. GOOGLE SHEETS RSVP SUBMISSION */
 
 if (rsvpForm) {
   rsvpForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    // Make sure the invitation has been validated.
     if (!invitationIsValid) {
       showInvitationError(
-        "Your invitation must be verified before submitting your RSVP.",
+        "Your invitation link is invalid. Please use the correct link.",
       );
       return;
     }
 
     const guestName = document.getElementById("guest-name").value.trim();
 
-    const guestCount = Number(document.getElementById("guest-count").value);
+    const guestCount = Number(guestCountInput.value);
 
     const attendanceValue = document.getElementById("attendance").value;
-
-    const message = document.getElementById("rsvp-message");
 
     const submitButton = rsvpForm.querySelector(
       'button[type="submit"], input[type="submit"]',
     );
 
-    // Validate form fields.
+    // Validate the form.
+    if (!guestName || !attendanceValue) {
+      rsvpMessage.textContent = "Please complete all fields.";
+      return;
+    }
+
     if (
-      !guestName ||
-      !attendanceValue ||
       !Number.isInteger(guestCount) ||
-      guestCount < 1
+      guestCount < 1 ||
+      guestCount > MAXIMUM_GUESTS
     ) {
-      message.textContent = "Please complete all fields correctly.";
+      rsvpMessage.textContent =
+        "Each invitation allows a maximum of 2 attendees, including the invited guest.";
       return;
     }
 
-    // Check the invitation's guest limit.
-    if (guestCount > maximumGuests) {
-      message.textContent = `Your invitation allows a maximum of ${maximumGuests} guest(s).`;
-      return;
-    }
-
-    // Convert the existing Yes/No values.
     const attendance =
       attendanceValue === "Yes"
         ? "Attending"
@@ -236,7 +215,7 @@ if (rsvpForm) {
           : "";
 
     if (!attendance) {
-      message.textContent = "Please select your attendance.";
+      rsvpMessage.textContent = "Please select your attendance.";
       return;
     }
 
@@ -245,7 +224,7 @@ if (rsvpForm) {
       guestName: guestName,
       guestCount: guestCount,
       attendance: attendance,
-      invitationCode: invitationCode,
+      accessType: invitationAccess,
     };
 
     // Prevent duplicate submissions.
@@ -254,7 +233,7 @@ if (rsvpForm) {
       submitButton.textContent = "Submitting...";
     }
 
-    message.textContent = "Submitting your RSVP...";
+    rsvpMessage.textContent = "Submitting your RSVP...";
 
     try {
       await fetch(GOOGLE_SCRIPT_URL, {
@@ -266,29 +245,29 @@ if (rsvpForm) {
         body: JSON.stringify(rsvpData),
       });
 
-      // A no-cors response cannot confirm the spreadsheet entry.
+      // The no-cors response cannot confirm the spreadsheet entry.
       if (attendance === "Attending") {
-        message.textContent = `Thank you, ${guestName}! We look forward to seeing you! ♡`;
+        rsvpMessage.textContent = `Thank you, ${guestName}! We look forward to seeing you! ♡`;
       } else {
-        message.textContent = `Thank you for letting us know, ${guestName}. ♡`;
+        rsvpMessage.textContent = `Thank you for letting us know, ${guestName}. ♡`;
       }
 
       rsvpForm.reset();
     } catch (error) {
       console.error("RSVP submission error:", error);
 
-      message.textContent =
+      rsvpMessage.textContent =
         "Something went wrong while sending your RSVP. Please try again.";
     } finally {
       if (submitButton) {
         submitButton.disabled = false;
-        submitButton.textContent = "Submit RSVP";
+        submitButton.textContent = "Submit RSVP ♡";
       }
     }
   });
 }
 
-/* 5. SMOOTH NAVIGATION */
+/* 6. SMOOTH NAVIGATION */
 
 const navigationLinks = document.querySelectorAll(".navbar nav a");
 
@@ -306,13 +285,13 @@ navigationLinks.forEach(function (link) {
   });
 });
 
-/* 6. WELCOME ANIMATION */
+/* 7. WELCOME ANIMATION */
 
 window.addEventListener("load", function () {
   console.log("Welcome to Haven Elise A. Reyes's Princess Celebration! ♡");
 });
 
-/* 7. CASTLE ENTRANCE ANIMATION */
+/* 8. CASTLE ENTRANCE ANIMATION */
 
 const enterButton = document.getElementById("enter-castle");
 const castleIntro = document.getElementById("castle-intro");
@@ -320,13 +299,12 @@ const castleEntrance = document.querySelector(".castle-entrance");
 
 if (enterButton && castleIntro && castleEntrance) {
   enterButton.addEventListener("click", function () {
-    // Prevent repeated clicks.
     enterButton.disabled = true;
 
-    // Open castle doors.
+    // Open the castle doors.
     castleEntrance.classList.add("castle-doors-open");
 
-    // Hide the intro after the door animation.
+    // Hide the introduction after the animation.
     setTimeout(function () {
       castleIntro.classList.add("hidden");
 

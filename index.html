@@ -723,12 +723,24 @@
       </section>
 
       <!-- RSVP Section -->
+
+      <!-- RSVP Section -->
       <section id="rsvp" class="rsvp section">
         <p class="section-subtitle">We Hope to See You!</p>
 
         <h2>Kindly Confirm Your Attendance</h2>
 
         <p>Your presence will make our celebration even more special.</p>
+
+        <!-- Guest Reminder -->
+        <div class="rsvp-reminder">
+          <p><strong>A Little Reminder ♡</strong></p>
+          <p>
+            Each invitation is intended for the invited guest and one companion
+            only. You may bring a maximum of
+            <strong>one plus one (1)</strong>.
+          </p>
+        </div>
 
         <form id="rsvp-form">
           <input
@@ -741,8 +753,10 @@
           <input
             type="number"
             id="guest-count"
-            placeholder="Number of Guests"
+            placeholder="Number of Guests (Including Yourself)"
             min="1"
+            max="2"
+            step="1"
             required
           />
 
