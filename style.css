@@ -1,0 +1,1310 @@
+/* ==========================================
+   HAVEN'S ENCHANTED FAIRY GARDEN
+   Clean and unified stylesheet
+========================================== */
+
+/* 1. COLOR PALETTE */
+
+:root {
+  --cream: #f8f1df;
+  --cream-light: #fffcf5;
+  --blush: #e8c1b5;
+  --pink-light: #f4e1da;
+  --sage: #a7b995;
+  --sage-dark: #71836d;
+  --plum: #80636a;
+  --brown: #66544d;
+  --gold: #d5bd8e;
+  --white: #ffffff;
+
+  --text: #66544d;
+  --heading: #80636a;
+
+  --shadow: 0 8px 25px rgba(102, 84, 77, 0.1);
+  --radius: 20px;
+}
+
+/* 2. RESET AND GLOBAL SETTINGS */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+html {
+  scroll-padding-top: 85px;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  color: var(--text);
+  background: var(--cream-light);
+  overflow-x: hidden;
+}
+
+/* DESKTOP INVITATION FRAME */
+
+@media (min-width: 1024px) {
+  body {
+    background: #eee8df;
+  }
+
+  /* Center the entire invitation */
+  .navbar,
+  .hero,
+  .section,
+  .details-section,
+  footer {
+    width: 78%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Navigation */
+  .navbar {
+    margin-top: 25px;
+    padding-left: 5%;
+    padding-right: 5%;
+    border-radius: 18px 18px 0 0;
+  }
+
+  /* Hero section */
+  .hero {
+    min-height: 600px;
+  }
+
+  /* Section spacing */
+  .section {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  /* Footer */
+  footer {
+    border-radius: 0 0 18px 18px;
+    margin-bottom: 25px;
+  }
+}
+
+/* DESKTOP INVITATION FRAME */
+
+@media (min-width: 1024px) {
+  body {
+    background: #eee8df;
+  }
+
+  /* Center the main invitation */
+  body > .navbar,
+  body > section,
+  body > footer {
+    width: 78%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Elegant outer background */
+  body > .navbar {
+    border-radius: 18px 18px 0 0;
+    margin-top: 25px;
+  }
+
+  body > footer {
+    border-radius: 0 0 18px 18px;
+    margin-bottom: 25px;
+  }
+
+  /* Keep navigation aligned with the invitation */
+  .navbar {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  /* Make section spacing more balanced */
+  .section {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .hero {
+    min-height: 600px;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Playfair Display", serif;
+  color: var(--heading);
+}
+
+section {
+  scroll-margin-top: 85px;
+}
+
+.section {
+  padding: 85px 8%;
+  text-align: center;
+}
+
+.section-subtitle {
+  color: var(--sage-dark);
+  font-family: "Parisienne", cursive;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.section h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 30px;
+}
+
+/* 3. NAVIGATION */
+
+.navbar {
+  width: 100%;
+  min-height: 75px;
+  padding: 15px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  background: rgba(255, 252, 245, 0.96);
+  border-bottom: 1px solid rgba(213, 189, 142, 0.45);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  font-family: "Parisienne", cursive;
+  font-size: 1.8rem;
+  color: var(--plum);
+  white-space: nowrap;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar nav a {
+  color: var(--sage-dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.navbar nav a:hover {
+  color: var(--plum);
+}
+
+/* 4. HERO SECTION */
+
+.hero {
+  min-height: 680px;
+  padding: 100px 7%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(232, 193, 181, 0.35),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(167, 185, 149, 0.25),
+      transparent 35%
+    ),
+    var(--cream);
+}
+
+.hero::before,
+.hero::after {
+  content: "✦";
+  position: absolute;
+  color: var(--gold);
+  font-size: 2.5rem;
+  opacity: 0.7;
+  animation: twinkle 3s infinite alternate;
+}
+
+.hero::before {
+  top: 15%;
+  left: 10%;
+}
+
+.hero::after {
+  bottom: 15%;
+  right: 10%;
+}
+
+.hero-content {
+  max-width: 850px;
+  position: relative;
+  z-index: 1;
+  animation: fadeIn 1.2s ease;
+}
+
+.welcome-text {
+  font-family: "Parisienne", cursive;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  color: var(--sage-dark);
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-family: "Parisienne", cursive;
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  color: var(--plum);
+  line-height: 1.1;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.crown {
+  color: var(--gold);
+  font-size: 3rem;
+  margin: 15px 0;
+}
+
+.hero h2 {
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  color: var(--sage-dark);
+  margin-bottom: 15px;
+}
+
+.event-date {
+  display: inline-block;
+  background: var(--cream-light);
+  border: 1px solid var(--gold);
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.hero-description {
+  max-width: 550px;
+  margin: 15px auto 30px;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+/* 5. BUTTONS */
+
+.primary-button {
+  display: inline-block;
+  padding: 15px 35px;
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+
+  background: var(--sage-dark);
+  color: var(--white);
+
+  text-decoration: none;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.primary-button:hover {
+  background: var(--plum);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+/* 6. CELEBRATION SECTION */
+
+.celebration {
+  background: var(--cream-light);
+}
+
+.celebration-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.celebration-card {
+  padding: 40px 30px;
+  border-radius: var(--radius);
+  background: var(--white);
+  border: 1px solid rgba(213, 189, 142, 0.45);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease;
+}
+
+.celebration-card:hover {
+  transform: translateY(-6px);
+}
+
+.card-icon {
+  font-size: 3.2rem;
+  margin-bottom: 20px;
+}
+
+.celebration-card h3 {
+  color: var(--plum);
+  font-size: 1.7rem;
+  margin-bottom: 15px;
+}
+
+.celebration-card p {
+  line-height: 1.8;
+}
+
+/* 7. COUNTDOWN */
+
+.countdown {
+  background: var(--sage-dark);
+}
+
+.countdown .section-subtitle,
+.countdown h2 {
+  color: var(--cream-light);
+}
+
+#countdown-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.countdown-box {
+  width: 125px;
+  padding: 25px 15px;
+  border-radius: 18px;
+  background: var(--cream-light);
+  border: 1px solid var(--gold);
+  box-shadow: var(--shadow);
+}
+
+.countdown-box span {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--plum);
+}
+
+.countdown-box small {
+  color: var(--sage-dark);
+  font-weight: 600;
+}
+
+/* 8. EVENT DETAILS */
+
+.details {
+  background: var(--cream-light);
+}
+
+.details-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.detail-item {
+  padding: 30px 20px;
+  background: var(--pink-light);
+  border: 1px solid rgba(213, 189, 142, 0.5);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.detail-item span {
+  font-size: 2.5rem;
+}
+
+.detail-item h3 {
+  margin: 12px 0;
+  color: var(--plum);
+  font-size: 1.5rem;
+}
+
+.detail-item p {
+  line-height: 1.7;
+}
+
+/* 9. GALLERY */
+
+.gallery {
+  background: var(--cream);
+}
+
+.gallery-placeholder {
+  max-width: 650px;
+  min-height: 250px;
+  margin: auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+
+  border: 2px dashed var(--sage);
+  border-radius: var(--radius);
+  background: var(--cream-light);
+  padding: 30px;
+}
+
+.gallery-placeholder p {
+  font-family: "Parisienne", cursive;
+  font-size: 2rem;
+  color: var(--plum);
+}
+
+/* 10. RSVP */
+
+.rsvp {
+  background: var(--cream-light);
+}
+
+.rsvp > p:not(.section-subtitle) {
+  line-height: 1.7;
+}
+
+#rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 450px;
+  margin: 30px auto 0;
+}
+
+#rsvp-form input,
+#rsvp-form select {
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px solid #d9cfc0;
+  border-radius: 12px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--white);
+}
+
+#rsvp-form input:focus,
+#rsvp-form select:focus {
+  outline: none;
+  border-color: var(--sage-dark);
+  box-shadow: 0 0 0 3px rgba(167, 185, 149, 0.2);
+}
+
+#rsvp-message {
+  margin-top: 20px;
+  color: var(--sage-dark);
+  font-weight: 600;
+}
+
+/* 11. FOOTER */
+
+footer {
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--sage-dark);
+  color: var(--cream-light);
+}
+
+footer h3 {
+  font-family: "Parisienne", cursive;
+  font-size: 2rem;
+  color: var(--cream-light);
+  margin: 10px 0;
+}
+
+footer p {
+  margin-bottom: 10px;
+}
+
+/* ==========================================
+   12. CASTLE INTRODUCTION
+========================================== */
+
+#castle-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow-y: auto;
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(232, 193, 181, 0.35),
+      transparent 65%
+    ),
+    linear-gradient(180deg, var(--cream), var(--cream-light));
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  transition:
+    opacity 1s ease,
+    visibility 1s ease;
+}
+
+#castle-intro.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.castle-sky {
+  width: 100%;
+  min-height: 100%;
+  padding: 30px 15px 35px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+.castle-stars {
+  color: var(--gold);
+  font-size: 25px;
+  margin-bottom: 15px;
+  animation: twinkle 2s infinite alternate;
+}
+
+.castle-small-text {
+  color: var(--sage-dark);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.castle-title {
+  color: var(--plum);
+  font-family: "Parisienne", cursive;
+  font-size: clamp(35px, 6vw, 58px);
+  margin: 5px 0 20px;
+}
+
+.castle-subtitle {
+  color: var(--sage-dark);
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  margin: 5px 0;
+}
+
+.castle-name {
+  color: var(--plum);
+  font-family: "Parisienne", cursive;
+  font-size: clamp(32px, 6vw, 48px);
+  margin: 5px 0 10px;
+}
+
+.castle-description {
+  color: var(--brown);
+  max-width: 350px;
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 5px 0 20px;
+}
+
+.castle-hint {
+  color: var(--sage-dark);
+  font-size: 11px;
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+/* Castle button */
+
+#enter-castle {
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  padding: 14px 27px;
+  background: var(--sage-dark);
+  color: var(--white);
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(113, 131, 109, 0.25);
+  transition: 0.3s ease;
+}
+
+#enter-castle:hover {
+  background: var(--plum);
+  transform: translateY(-3px);
+}
+
+/* ==========================================
+   13. SVG CASTLE
+========================================== */
+
+.castle-scene {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 5px auto 15px;
+  overflow: visible;
+  position: relative;
+}
+
+.castle-svg-stage {
+  position: relative;
+  display: block;
+  flex: none;
+  width: min(530px, 94vw);
+  aspect-ratio: 700 / 470;
+  overflow: visible;
+  perspective: 900px;
+}
+
+.princess-castle {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 12px 10px rgba(102, 84, 77, 0.18));
+}
+
+/* SVG castle doors */
+
+.svg-door-left,
+.svg-door-right {
+  transform-box: fill-box;
+  transform-style: preserve-3d;
+  transition: transform 1.8s cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.svg-door-left {
+  transform-origin: left center;
+}
+
+.svg-door-right {
+  transform-origin: right center;
+}
+
+.castle-svg-stage.castle-doors-open .svg-door-left {
+  transform: perspective(500px) rotateY(-110deg);
+}
+
+.castle-svg-stage.castle-doors-open .svg-door-right {
+  transform: perspective(500px) rotateY(110deg);
+}
+
+.svg-door-glow {
+  transition: opacity 1.5s ease;
+}
+
+.castle-svg-stage.castle-doors-open .svg-door-glow {
+  opacity: 1;
+}
+
+/* SVG castle colors */
+
+#wall stop:nth-child(1) {
+  stop-color: #bfa69d;
+}
+#wall stop:nth-child(2) {
+  stop-color: #f4e8d9;
+}
+#wall stop:nth-child(3) {
+  stop-color: #fff9ed;
+}
+#wall stop:nth-child(4) {
+  stop-color: #cbb1a6;
+}
+
+#towerWall stop:nth-child(1) {
+  stop-color: #b99a91;
+}
+#towerWall stop:nth-child(2) {
+  stop-color: #f7e9dc;
+}
+#towerWall stop:nth-child(3) {
+  stop-color: #d9bdb0;
+}
+
+#roof stop:nth-child(1) {
+  stop-color: #705454;
+}
+#roof stop:nth-child(2) {
+  stop-color: #a98186;
+}
+#roof stop:nth-child(3) {
+  stop-color: #80636a;
+}
+
+#gold stop:nth-child(1) {
+  stop-color: #f6e9c8;
+}
+#gold stop:nth-child(2) {
+  stop-color: #d5bd8e;
+}
+#gold stop:nth-child(3) {
+  stop-color: #a68c60;
+}
+
+#doorWood stop:nth-child(1) {
+  stop-color: #684638;
+}
+#doorWood stop:nth-child(2) {
+  stop-color: #b98263;
+}
+#doorWood stop:nth-child(3) {
+  stop-color: #76503d;
+}
+
+#pathColor stop:nth-child(1) {
+  stop-color: #fff8ed;
+}
+#pathColor stop:nth-child(2) {
+  stop-color: #d8c8b9;
+}
+
+#stonePattern path {
+  stroke: #a98c82;
+}
+
+/* ==========================================
+   14. EVENT SCHEDULE
+========================================== */
+
+.details-section {
+  padding: 65px 20px;
+  background: var(--cream);
+  text-align: center;
+}
+
+.section-heading {
+  margin-bottom: 35px;
+}
+
+.section-heading .eyebrow {
+  color: var(--sage-dark);
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.section-heading h2 {
+  color: var(--plum);
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+}
+
+.section-heading p {
+  color: var(--brown);
+}
+
+.event-schedule {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.event-location-card {
+  padding: 32px 22px;
+  background: var(--cream-light);
+  border: 1px solid rgba(213, 189, 142, 0.6);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.event-icon {
+  color: var(--gold);
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.event-label {
+  color: var(--sage-dark);
+  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.event-location-card h3 {
+  color: var(--plum);
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.event-venue {
+  color: var(--brown);
+  line-height: 1.7;
+  min-height: 55px;
+}
+
+.event-venue span {
+  display: block;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.event-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 22px 0 10px;
+  color: var(--sage-dark);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.time-divider {
+  color: var(--gold);
+}
+
+.event-date {
+  color: var(--brown);
+  font-size: 13px;
+}
+
+.map-link {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 20px;
+  border-radius: 30px;
+  background: var(--sage-dark);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 13px;
+  transition: 0.3s ease;
+}
+
+.map-link:hover {
+  background: var(--plum);
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   15. FLOATING BUTTERFLIES AND FAIRIES
+========================================== */
+
+.floating-creatures {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.floating-creature {
+  position: absolute;
+  display: block;
+  font-size: 25px;
+  opacity: 0;
+  filter: drop-shadow(0 3px 5px rgba(102, 84, 77, 0.18));
+  will-change: transform, opacity;
+}
+
+/* Butterfly 1 */
+
+.butterfly-one {
+  top: 15%;
+  left: -50px;
+  animation: butterflyFlight 19s linear infinite;
+}
+
+/* Butterfly 2 */
+
+.butterfly-two {
+  top: 65%;
+  left: -50px;
+  font-size: 20px;
+  animation: butterflyFlightTwo 24s linear infinite;
+  animation-delay: 5s;
+}
+
+/* Fairy 1 */
+
+.fairy-one {
+  top: 35%;
+  left: -50px;
+  font-size: 29px;
+  animation: fairyFlight 22s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* Fairy 2 */
+
+.fairy-two {
+  top: 80%;
+  left: -50px;
+  font-size: 23px;
+  animation: fairyFlightTwo 26s ease-in-out infinite;
+  animation-delay: 9s;
+}
+
+/* Flight paths */
+
+@keyframes butterflyFlight {
+  0% {
+    transform: translate(0, 0) rotate(10deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  25% {
+    transform: translate(25vw, 12vh) rotate(-15deg);
+  }
+  50% {
+    transform: translate(55vw, -5vh) rotate(15deg);
+  }
+  75% {
+    transform: translate(80vw, 15vh) rotate(-10deg);
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(110vw, -5vh) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+@keyframes butterflyFlightTwo {
+  0% {
+    transform: translate(0, 0) rotate(-10deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  30% {
+    transform: translate(30vw, -12vh) rotate(15deg);
+  }
+  60% {
+    transform: translate(65vw, 5vh) rotate(-15deg);
+  }
+  85% {
+    transform: translate(90vw, -10vh) rotate(10deg);
+  }
+  100% {
+    transform: translate(110vw, 0) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fairyFlight {
+  0% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  30% {
+    transform: translate(25vw, -10vh) scale(1) rotate(10deg);
+  }
+  55% {
+    transform: translate(55vw, 8vh) scale(0.9) rotate(-10deg);
+  }
+  80% {
+    transform: translate(85vw, -12vh) scale(1.1) rotate(10deg);
+  }
+  100% {
+    transform: translate(110vw, 0) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes fairyFlightTwo {
+  0% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  35% {
+    transform: translate(30vw, 10vh) scale(1.1) rotate(-10deg);
+  }
+  65% {
+    transform: translate(65vw, -10vh) scale(0.9) rotate(10deg);
+  }
+  85% {
+    transform: translate(90vw, 8vh) scale(1) rotate(-10deg);
+  }
+  100% {
+    transform: translate(110vw, 0) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   16. GENERAL ANIMATIONS
+========================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   17. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .navbar nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .hero {
+    min-height: 620px;
+    padding: 80px 6%;
+  }
+
+  .section {
+    padding: 70px 6%;
+  }
+
+  .celebration-container,
+  .details-container,
+  .event-schedule {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+
+  .countdown-box {
+    width: 110px;
+  }
+
+  .castle-svg-stage {
+    width: min(500px, 96vw);
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .navbar nav {
+    gap: 12px;
+  }
+
+  .navbar nav a {
+    font-size: 0.8rem;
+  }
+
+  .hero {
+    min-height: 580px;
+    padding: 65px 20px;
+  }
+
+  .hero-description {
+    font-size: 0.95rem;
+  }
+
+  .event-date {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  .section {
+    padding: 60px 20px;
+  }
+
+  .celebration-card {
+    padding: 30px 20px;
+  }
+
+  #countdown-container {
+    gap: 10px;
+  }
+
+  .countdown-box {
+    width: calc(50% - 10px);
+    padding: 20px 10px;
+  }
+
+  .countdown-box span {
+    font-size: 2rem;
+  }
+
+  .primary-button {
+    padding: 13px 25px;
+    font-size: 0.9rem;
+  }
+
+  .gallery-placeholder {
+    min-height: 200px;
+  }
+
+  .castle-sky {
+    padding: 24px 12px 30px;
+  }
+
+  .castle-title {
+    font-size: 37px;
+  }
+
+  .castle-name {
+    font-size: 36px;
+  }
+
+  .castle-description {
+    max-width: 310px;
+    font-size: 13px;
+  }
+
+  #enter-castle {
+    padding: 13px 22px;
+  }
+
+  .castle-svg-stage {
+    width: 100%;
+  }
+
+  .event-location-card {
+    padding: 27px 18px;
+  }
+
+  .section-heading h2 {
+    font-size: 27px;
+  }
+
+  .floating-creature {
+    font-size: 19px;
+  }
+
+  .fairy-one,
+  .fairy-two {
+    font-size: 23px;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 360px) {
+  .castle-title {
+    font-size: 32px;
+  }
+
+  .castle-name {
+    font-size: 31px;
+  }
+
+  .castle-svg-stage {
+    width: 100%;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================
+   18. ENCHANTED GARDEN EDGE VINES
+========================================== */
+
+@media (min-width: 1024px) {
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    top: 100px;
+    bottom: 0;
+    width: clamp(65px, 9vw, 150px);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.9;
+
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% auto;
+  }
+
+  /* Left climbing vine */
+  body::before {
+    left: 0;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 850' fill='none'%3E%3Cpath d='M15 850 C65 740 20 650 75 550 S35 350 95 250 S60 100 110 0' stroke='%2371836d' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M38 740 Q5 700 12 665 Q48 675 38 740Z' fill='%23a7b995'/%3E%3Cpath d='M45 700 Q85 685 90 650 Q55 650 45 700Z' fill='%238b9f7b'/%3E%3Cpath d='M55 570 Q20 545 25 510 Q60 525 55 570Z' fill='%23a7b995'/%3E%3Cpath d='M65 520 Q105 505 108 470 Q72 475 65 520Z' fill='%238b9f7b'/%3E%3Cpath d='M45 390 Q8 365 18 330 Q50 345 45 390Z' fill='%23a7b995'/%3E%3Cpath d='M60 345 Q100 325 100 290 Q68 300 60 345Z' fill='%238b9f7b'/%3E%3Cpath d='M75 220 Q38 200 45 165 Q78 180 75 220Z' fill='%23a7b995'/%3E%3Cpath d='M90 175 Q125 155 125 120 Q95 130 90 175Z' fill='%238b9f7b'/%3E%3Cpath d='M98 65 Q65 45 72 15 Q105 25 98 65Z' fill='%23a7b995'/%3E%3Cg fill='%23e8c1b5' stroke='%23d5bd8e' stroke-width='1'%3E%3Ccircle cx='55' cy='615' r='5'/%3E%3Ccircle cx='100' cy='420' r='5'/%3E%3Ccircle cx='32' cy='270' r='5'/%3E%3Ccircle cx='112' cy='85' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Right climbing vine */
+  body::after {
+    right: 0;
+    transform: scaleX(-1);
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 850' fill='none'%3E%3Cpath d='M15 850 C65 740 20 650 75 550 S35 350 95 250 S60 100 110 0' stroke='%2371836d' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M38 740 Q5 700 12 665 Q48 675 38 740Z' fill='%23a7b995'/%3E%3Cpath d='M45 700 Q85 685 90 650 Q55 650 45 700Z' fill='%238b9f7b'/%3E%3Cpath d='M55 570 Q20 545 25 510 Q60 525 55 570Z' fill='%23a7b995'/%3E%3Cpath d='M65 520 Q105 505 108 470 Q72 475 65 520Z' fill='%238b9f7b'/%3E%3Cpath d='M45 390 Q8 365 18 330 Q50 345 45 390Z' fill='%23a7b995'/%3E%3Cpath d='M60 345 Q100 325 100 290 Q68 300 60 345Z' fill='%238b9f7b'/%3E%3Cpath d='M75 220 Q38 200 45 165 Q78 180 75 220Z' fill='%23a7b995'/%3E%3Cpath d='M90 175 Q125 155 125 120 Q95 130 90 175Z' fill='%238b9f7b'/%3E%3Cpath d='M98 65 Q65 45 72 15 Q105 25 98 65Z' fill='%23a7b995'/%3E%3Cg fill='%23e8c1b5' stroke='%23d5bd8e' stroke-width='1'%3E%3Ccircle cx='55' cy='615' r='5'/%3E%3Ccircle cx='100' cy='420' r='5'/%3E%3Ccircle cx='32' cy='270' r='5'/%3E%3Ccircle cx='112' cy='85' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Keep invitation sections above the decorative vines */
+  .hero,
+  .section,
+  .details-section,
+  footer {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* Hide edge vines on smaller screens */
+@media (max-width: 1023px) {
+  body::before,
+  body::after {
+    display: none;
+  }
+}

@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Join us in celebrating Haven Elise A. Reyes's 1st Birthday and Holy Baptism!"
+    />
+
+    <title>Haven Elise | 1st Birthday & Baptism</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Parisienne&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="floating-creatures" aria-hidden="true">
+      <span class="floating-creature butterfly-one">🦋</span>
+      <span class="floating-creature butterfly-two">🦋</span>
+      <span class="floating-creature dragonfly-one">✧</span>
+      <span class="floating-creature flower-one">✿</span>
+      <span class="floating-creature flower-two">❀</span>
+      <span class="floating-creature sparkle-one">✦</span>
+      <span class="floating-creature sparkle-two">✧</span>
+      <span class="floating-creature firefly-one">✧</span>
+      <span class="floating-creature moon-one">☾</span>
+    </div>
+
+    s
+    <!-- CASTLE INTRODUCTION SCREEN -->
+    <section id="castle-intro">
+      <div class="castle-sky">
+        <div class="castle-stars">✦　✧　✦　✧　✦</div>
+
+        <p class="castle-small-text">A magical invitation awaits</p>
+
+        <h1 class="castle-title">Once Upon a Time...</h1>
+
+        <div class="castle-scene">
+          <div class="castle-entrance castle-svg-stage">
+            <svg
+              class="princess-castle"
+              viewBox="0 0 700 470"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="A magical lavender and pink princess castle"
+            >
+              <defs>
+                <!-- Castle wall colors -->
+                <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#a982c3" />
+                  <stop offset=".25" stop-color="#ead9ef" />
+                  <stop offset=".55" stop-color="#fff2f3" />
+                  <stop offset="1" stop-color="#b28bc9" />
+                </linearGradient>
+
+                <linearGradient id="towerWall" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#9972b8" />
+                  <stop offset=".45" stop-color="#f4e6f5" />
+                  <stop offset="1" stop-color="#b28bc9" />
+                </linearGradient>
+
+                <linearGradient id="roof" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#64417e" />
+                  <stop offset=".45" stop-color="#bd96d5" />
+                  <stop offset="1" stop-color="#76518e" />
+                </linearGradient>
+
+                <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff0b3" />
+                  <stop offset=".5" stop-color="#e9bd68" />
+                  <stop offset="1" stop-color="#aa753c" />
+                </linearGradient>
+
+                <linearGradient id="doorWood" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#704328" />
+                  <stop offset=".45" stop-color="#bd8950" />
+                  <stop offset="1" stop-color="#77482c" />
+                </linearGradient>
+
+                <linearGradient id="pathColor" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f7eaf5" />
+                  <stop offset="1" stop-color="#c7acd9" />
+                </linearGradient>
+
+                <radialGradient id="windowLight">
+                  <stop offset="0" stop-color="#fff9ce" />
+                  <stop offset=".7" stop-color="#f8d78e" />
+                  <stop offset="1" stop-color="#dfaa58" />
+                </radialGradient>
+
+                <radialGradient id="doorLight">
+                  <stop offset="0" stop-color="#ffffff" />
+                  <stop offset=".6" stop-color="#fff1bd" />
+                  <stop offset="1" stop-color="#f5d58c" />
+                </radialGradient>
+
+                <filter
+                  id="castleShadow"
+                  x="-30%"
+                  y="-30%"
+                  width="160%"
+                  height="170%"
+                >
+                  <feGaussianBlur in="SourceAlpha" stdDeviation="7" />
+                  <feOffset dy="8" />
+                  <feComponentTransfer>
+                    <feFuncA type="linear" slope=".22" />
+                  </feComponentTransfer>
+                  <feMerge>
+                    <feMergeNode />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+
+                <filter
+                  id="goldGlow"
+                  x="-100%"
+                  y="-100%"
+                  width="300%"
+                  height="300%"
+                >
+                  <feGaussianBlur stdDeviation="7" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+
+                <pattern
+                  id="stonePattern"
+                  width="65"
+                  height="43"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M0 42 H65 M32 0 V21 M0 21 H65 M0 0 V21"
+                    fill="none"
+                    stroke="#a77fba"
+                    stroke-opacity=".17"
+                    stroke-width="2"
+                  />
+                </pattern>
+              </defs>
+
+              <!-- BACKGROUND CLOUDS -->
+              <g fill="#ffffff" opacity=".62">
+                <ellipse cx="100" cy="185" rx="65" ry="22" />
+                <circle cx="75" cy="172" r="27" />
+                <circle cx="115" cy="166" r="32" />
+
+                <ellipse cx="600" cy="205" rx="65" ry="22" />
+                <circle cx="575" cy="188" r="28" />
+                <circle cx="615" cy="183" r="32" />
+              </g>
+
+              <!-- DISTANT CASTLE WALLS -->
+              <g filter="url(#castleShadow)">
+                <path
+                  d="M145 180 H555 V385 H145 Z"
+                  fill="url(#wall)"
+                  stroke="#a77fbd"
+                  stroke-width="6"
+                />
+
+                <path d="M145 180 H555 V385 H145 Z" fill="url(#stonePattern)" />
+
+                <!-- Upper wall decoration -->
+                <path
+                  d="M135 180 H565 V195 H135 Z"
+                  fill="url(#gold)"
+                  stroke="#a87eae"
+                  stroke-width="3"
+                />
+
+                <!-- Wall battlements -->
+                <g fill="#d8bee5" stroke="#a77fbd" stroke-width="4">
+                  <path d="M155 155 H195 V190 H155 Z" />
+                  <path d="M220 155 H260 V190 H220 Z" />
+                  <path d="M440 155 H480 V190 H440 Z" />
+                  <path d="M505 155 H545 V190 H505 Z" />
+                </g>
+              </g>
+
+              <!-- LEFT TOWER -->
+              <g filter="url(#castleShadow)">
+                <rect
+                  x="60"
+                  y="155"
+                  width="125"
+                  height="250"
+                  rx="8"
+                  fill="url(#towerWall)"
+                  stroke="#a47cbd"
+                  stroke-width="7"
+                />
+
+                <path
+                  d="M60 155 H185 V405 H60 Z"
+                  fill="url(#stonePattern)"
+                  opacity=".7"
+                />
+
+                <!-- Roof base -->
+                <path
+                  d="M48 175 L122 28 L198 175 Z"
+                  fill="url(#roof)"
+                  stroke="#795394"
+                  stroke-width="5"
+                />
+
+                <path
+                  d="M70 145 L122 45 L175 145"
+                  fill="none"
+                  stroke="#e5c8ed"
+                  stroke-opacity=".35"
+                  stroke-width="5"
+                />
+
+                <path d="M122 28 V12" stroke="#d9b15f" stroke-width="5" />
+                <path d="M122 15 L158 23 L122 35 Z" fill="#f1cc77" />
+
+                <!-- Tower balcony trim -->
+                <path
+                  d="M57 178 H188 V191 H57 Z"
+                  fill="#c6a2d8"
+                  stroke="#9770b0"
+                  stroke-width="3"
+                />
+
+                <!-- Tower window -->
+                <path
+                  d="M92 330 V275 Q122 225 152 275 V330 Z"
+                  fill="url(#windowLight)"
+                  stroke="#9870b6"
+                  stroke-width="8"
+                />
+                <path d="M122 253 V330" stroke="#a77baf" stroke-width="4" />
+                <path d="M97 295 H147" stroke="#c08d55" stroke-width="3" />
+              </g>
+
+              <!-- RIGHT TOWER -->
+              <g filter="url(#castleShadow)">
+                <rect
+                  x="515"
+                  y="155"
+                  width="125"
+                  height="250"
+                  rx="8"
+                  fill="url(#towerWall)"
+                  stroke="#a47cbd"
+                  stroke-width="7"
+                />
+
+                <path
+                  d="M515 155 H640 V405 H515 Z"
+                  fill="url(#stonePattern)"
+                  opacity=".7"
+                />
+
+                <path
+                  d="M502 175 L577 28 L653 175 Z"
+                  fill="url(#roof)"
+                  stroke="#795394"
+                  stroke-width="5"
+                />
+
+                <path
+                  d="M525 145 L577 45 L630 145"
+                  fill="none"
+                  stroke="#e5c8ed"
+                  stroke-opacity=".35"
+                  stroke-width="5"
+                />
+
+                <path d="M577 28 V12" stroke="#d9b15f" stroke-width="5" />
+                <path d="M577 15 L613 23 L577 35 Z" fill="#f1cc77" />
+
+                <path
+                  d="M512 178 H643 V191 H512 Z"
+                  fill="#c6a2d8"
+                  stroke="#9770b0"
+                  stroke-width="3"
+                />
+
+                <path
+                  d="M547 330 V275 Q577 225 607 275 V330 Z"
+                  fill="url(#windowLight)"
+                  stroke="#9870b6"
+                  stroke-width="8"
+                />
+                <path d="M577 253 V330" stroke="#a77baf" stroke-width="4" />
+                <path d="M552 295 H602" stroke="#c08d55" stroke-width="3" />
+              </g>
+
+              <!-- CENTRAL GRAND TOWER -->
+              <g filter="url(#castleShadow)">
+                <rect
+                  x="275"
+                  y="105"
+                  width="150"
+                  height="285"
+                  rx="8"
+                  fill="url(#towerWall)"
+                  stroke="#a47cbd"
+                  stroke-width="7"
+                />
+
+                <path
+                  d="M275 105 H425 V390 H275 Z"
+                  fill="url(#stonePattern)"
+                  opacity=".65"
+                />
+
+                <!-- Central pointed roof -->
+                <path
+                  d="M253 125 L350 0 L447 125 Z"
+                  fill="url(#roof)"
+                  stroke="#76508e"
+                  stroke-width="5"
+                />
+
+                <path
+                  d="M280 108 L350 15 L420 108"
+                  fill="none"
+                  stroke="#e9d0f0"
+                  stroke-opacity=".35"
+                  stroke-width="6"
+                />
+
+                <path d="M350 0 V-14" stroke="#e4bd69" stroke-width="5" />
+                <path d="M350 -12 L390 -3 L350 8 Z" fill="#f4d27c" />
+
+                <!-- Decorative gold band -->
+                <path
+                  d="M270 125 H430 V140 H270 Z"
+                  fill="url(#gold)"
+                  stroke="#a77b47"
+                  stroke-width="3"
+                />
+
+                <!-- Main tower window -->
+                <path
+                  d="M312 255 V193 Q350 130 388 193 V255 Z"
+                  fill="url(#windowLight)"
+                  stroke="#9770b2"
+                  stroke-width="9"
+                />
+
+                <path d="M350 162 V255" stroke="#b38a55" stroke-width="4" />
+                <path d="M318 215 H382" stroke="#b38a55" stroke-width="3" />
+              </g>
+
+              <!-- DECORATIVE SMALL WINDOWS -->
+              <g fill="url(#windowLight)" stroke="#a17abb" stroke-width="7">
+                <path d="M205 280 V245 Q235 195 265 245 V280 Z" />
+                <path d="M435 280 V245 Q465 195 495 245 V280 Z" />
+              </g>
+
+              <g stroke="#b88a54" stroke-width="3">
+                <path d="M235 220 V280 M465 220 V280" />
+              </g>
+
+              <!-- BALCONY -->
+              <g>
+                <path
+                  d="M185 294 H515 V308 H185 Z"
+                  fill="url(#gold)"
+                  stroke="#a67b9f"
+                  stroke-width="3"
+                />
+                <path d="M195 285 H505" stroke="#f7e3f2" stroke-width="7" />
+              </g>
+
+              <!-- GRAND ENTRANCE ARCH -->
+              <path
+                d="M270 410 V310 Q270 250 350 250 Q430 250 430 310 V410 Z"
+                fill="#a477b8"
+                stroke="#88629e"
+                stroke-width="8"
+              />
+
+              <path
+                d="M285 410 V312 Q285 270 350 270 Q415 270 415 312 V410 Z"
+                fill="url(#doorLight)"
+                filter="url(#goldGlow)"
+              />
+
+              <!-- DOOR BACKGROUND GLOW -->
+              <rect
+                class="svg-door-glow"
+                x="286"
+                y="275"
+                width="128"
+                height="135"
+                rx="52"
+                fill="url(#doorLight)"
+                opacity="0"
+              />
+
+              <!-- LEFT WOODEN DOOR -->
+              <g class="svg-door-left">
+                <path
+                  d="M286 410 V315 Q286 280 350 280 V410 Z"
+                  fill="url(#doorWood)"
+                  stroke="#70442b"
+                  stroke-width="5"
+                />
+
+                <path
+                  d="M295 400 V318 Q295 292 342 290 V400 Z"
+                  fill="none"
+                  stroke="#eac477"
+                  stroke-width="4"
+                />
+
+                <path
+                  d="M302 395 V320 Q302 303 340 300"
+                  fill="none"
+                  stroke="#f4d99b"
+                  stroke-opacity=".5"
+                  stroke-width="3"
+                />
+
+                <circle cx="336" cy="350" r="7" fill="url(#gold)" />
+              </g>
+
+              <!-- RIGHT WOODEN DOOR -->
+              <g class="svg-door-right">
+                <path
+                  d="M350 280 Q414 280 414 315 V410 H350 Z"
+                  fill="url(#doorWood)"
+                  stroke="#70442b"
+                  stroke-width="5"
+                />
+
+                <path
+                  d="M358 290 Q405 292 405 318 V400 H358 Z"
+                  fill="none"
+                  stroke="#eac477"
+                  stroke-width="4"
+                />
+
+                <path
+                  d="M360 300 Q398 303 398 320 V395"
+                  fill="none"
+                  stroke="#f4d99b"
+                  stroke-opacity=".5"
+                  stroke-width="3"
+                />
+
+                <circle cx="364" cy="350" r="7" fill="url(#gold)" />
+              </g>
+
+              <!-- STONE PATHWAY -->
+              <path
+                d="M300 405 L400 405 L515 470 H185 Z"
+                fill="url(#pathColor)"
+                stroke="#c5a4d6"
+                stroke-width="3"
+              />
+
+              <g
+                fill="none"
+                stroke="#b89cc9"
+                stroke-opacity=".4"
+                stroke-width="3"
+              >
+                <path d="M270 430 H430" />
+                <path d="M240 450 H460" />
+              </g>
+
+              <!-- GARDENS -->
+              <g>
+                <path
+                  d="M30 425 Q35 380 95 385 Q145 375 175 425 Z"
+                  fill="#849f7c"
+                />
+                <path
+                  d="M525 425 Q555 375 605 385 Q665 380 670 425 Z"
+                  fill="#849f7c"
+                />
+
+                <g fill="#a9c08c">
+                  <circle cx="70" cy="405" r="19" />
+                  <circle cx="110" cy="398" r="22" />
+                  <circle cx="150" cy="412" r="16" />
+                  <circle cx="550" cy="412" r="16" />
+                  <circle cx="590" cy="398" r="22" />
+                  <circle cx="630" cy="405" r="19" />
+                </g>
+              </g>
+
+              <!-- FLOWERS -->
+              <g>
+                <g transform="translate(85 390)">
+                  <circle cx="0" cy="-8" r="6" fill="#ffe9a5" />
+                  <circle cx="8" cy="0" r="6" fill="#ffe9a5" />
+                  <circle cx="0" cy="8" r="6" fill="#ffe9a5" />
+                  <circle cx="-8" cy="0" r="6" fill="#ffe9a5" />
+                  <circle cx="0" cy="0" r="4" fill="#e4a84d" />
+                </g>
+
+                <g transform="translate(610 390)">
+                  <circle cx="0" cy="-8" r="6" fill="#f5c8df" />
+                  <circle cx="8" cy="0" r="6" fill="#f5c8df" />
+                  <circle cx="0" cy="8" r="6" fill="#f5c8df" />
+                  <circle cx="-8" cy="0" r="6" fill="#f5c8df" />
+                  <circle cx="0" cy="0" r="4" fill="#e4a84d" />
+                </g>
+              </g>
+
+              <!-- MAGICAL SPARKLES -->
+              <g fill="#f6d37d">
+                <path
+                  d="M215 90 L221 106 L237 112 L221 118 L215 134 L209 118 L193 112 L209 106 Z"
+                />
+                <path
+                  d="M485 85 L490 98 L503 103 L490 108 L485 121 L480 108 L467 103 L480 98 Z"
+                />
+                <path
+                  d="M350 75 L355 87 L367 92 L355 97 L350 109 L345 97 L333 92 L345 87 Z"
+                />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <h2 class="castle-subtitle">The Royal Celebration of</h2>
+        <h1 class="castle-name">Haven Elise A. Reyes</h1>
+
+        <p class="castle-description">
+          You are invited to enter a magical celebration of love, joy, and
+          blessings.
+        </p>
+
+        <button id="enter-castle" type="button">
+          ✧ Open the Castle Gates ✧
+        </button>
+
+        <p class="castle-hint">Click to enter the invitation</p>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <header class="navbar">
+      <div class="logo">Haven's Celebration ♡</div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#celebration">Celebration</a>
+        <a href="#details">Details</a>
+        <a href="#rsvp">RSVP</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="home" class="hero">
+        <div class="hero-content">
+          <p class="welcome-text">A Little Princess Is Turning ONE!</p>
+
+          <h1>
+            Haven Elise
+            <span>A. Reyes</span>
+          </h1>
+
+          <div class="crown">♕</div>
+
+          <h2>1st Birthday & Holy Baptism</h2>
+
+          <p class="event-date">December 27, 2026</p>
+
+          <p class="hero-description">
+            A day filled with love, blessings, and magical memories. We would be
+            delighted to celebrate this special day with you!
+          </p>
+
+          <a href="#celebration" class="primary-button"> Open Invitation ♡ </a>
+        </div>
+      </section>
+
+      <!-- Celebration Section -->
+      <section id="celebration" class="celebration section">
+        <p class="section-subtitle">A Special Day</p>
+
+        <h2>Two Beautiful Celebrations</h2>
+
+        <div class="celebration-container">
+          <article class="celebration-card" data-event-access="reception">
+            <div class="card-icon">🎂</div>
+            <h3>1st Birthday</h3>
+            <p>
+              One year of precious smiles, little milestones, and endless
+              happiness.
+            </p>
+          </article>
+
+          <article class="celebration-card" data-event-access="baptism">
+            <div class="card-icon">🕊️</div>
+            <h3>Holy Baptism</h3>
+            <p>
+              A beautiful beginning of faith, love, and God's wonderful
+              blessings.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Countdown Section -->
+      <section id="countdown" class="countdown section">
+        <p class="section-subtitle">The Big Day Is Coming!</p>
+
+        <h2>Let's Count Down Together</h2>
+
+        <div id="countdown-container">
+          <div class="countdown-box">
+            <span id="days">00</span>
+            <small>Days</small>
+          </div>
+
+          <div class="countdown-box">
+            <span id="hours">00</span>
+            <small>Hours</small>
+          </div>
+
+          <div class="countdown-box">
+            <span id="minutes">00</span>
+            <small>Minutes</small>
+          </div>
+
+          <div class="countdown-box">
+            <span id="seconds">00</span>
+            <small>Seconds</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="details" class="details-section">
+        <div class="section-heading">
+          <p class="eyebrow">SAVE THE DATE</p>
+          <h2>Our Special Day</h2>
+          <p>Two beautiful celebrations, one unforgettable day.</p>
+        </div>
+
+        <div class="event-schedule">
+          <!-- HOLY BAPTISM -->
+          <article class="event-location-card" data-event-access="baptism">
+            <div class="event-icon">✿</div>
+            <p class="event-label">THE SACRAMENT OF BAPTISM</p>
+            <h3>Holy Baptism</h3>
+
+            <p class="event-venue">
+              Nuestra Señora de la Annunciata Parish Church
+              <span>Old Bosoboso Church</span>
+            </p>
+
+            <div class="event-time">
+              <span>8:00 AM</span>
+              <span class="time-divider">—</span>
+              <span>11:00 AM</span>
+            </div>
+
+            <p class="event-date">December 27, 2026</p>
+
+            <a
+              class="map-link"
+              href="https://maps.app.goo.gl/8KNENv7EvnLM9Ydb6"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ♡ View Church Location
+            </a>
+          </article>
+
+          <!-- RECEPTION -->
+          <article class="event-location-card" data-event-access="reception">
+            <div class="event-icon">❀</div>
+            <p class="event-label">THE ROYAL CELEBRATION</p>
+            <h3>Birthday Celebration & Reception</h3>
+
+            <p class="event-venue">The Garden Events Place and Resort</p>
+
+            <div class="event-time">
+              <span>12:00 PM</span>
+              <span class="time-divider">—</span>
+              <span>4:00 PM</span>
+            </div>
+
+            <p class="event-date">December 27, 2026</p>
+
+            <a
+              class="map-link"
+              href="https://maps.app.goo.gl/ggp1Cvriq1b9tvfDA"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ♡ View Reception Location
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Gallery Section -->
+      <section id="gallery" class="gallery section">
+        <p class="section-subtitle">Our Little Princess</p>
+
+        <h2>Precious Memories</h2>
+
+        <div class="gallery-placeholder">
+          <p>♡ Haven's Photo Gallery ♡</p>
+          <small>Her beautiful pictures will be placed here.</small>
+        </div>
+      </section>
+
+      <!-- RSVP Section -->
+      <section id="rsvp" class="rsvp section">
+        <p class="section-subtitle">We Hope to See You!</p>
+
+        <h2>Kindly Confirm Your Attendance</h2>
+
+        <p>Your presence will make our celebration even more special.</p>
+
+        <form id="rsvp-form">
+          <input
+            type="text"
+            id="guest-name"
+            placeholder="Your Full Name"
+            required
+          />
+
+          <input
+            type="number"
+            id="guest-count"
+            placeholder="Number of Guests"
+            min="1"
+            required
+          />
+
+          <select id="attendance" required>
+            <option value="">Will you attend?</option>
+            <option value="Yes">Yes, I'll be there!</option>
+            <option value="No">Sorry, I can't attend.</option>
+          </select>
+
+          <button type="submit" class="primary-button">Submit RSVP ♡</button>
+        </form>
+
+        <p id="rsvp-message"></p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>Made with ♡ for our little princess</p>
+      <h3>Haven Elise A. Reyes</h3>
+      <small>December 27, 2026</small>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
