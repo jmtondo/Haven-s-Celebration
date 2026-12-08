@@ -350,21 +350,37 @@ section {
 }
 
 .celebration-card {
+  position: relative;
+  overflow: hidden;
   padding: 40px 30px;
   border-radius: var(--radius);
   background: var(--white);
   border: 1px solid rgba(213, 189, 142, 0.45);
+  border-top: 3px solid var(--gold);
   box-shadow: var(--shadow);
-  transition: transform 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .celebration-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px rgba(102, 84, 77, 0.15);
+  background: #fffaf5;
 }
 
 .card-icon {
-  font-size: 3.2rem;
-  margin-bottom: 20px;
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--pink-light);
+  font-size: 2.8rem;
+}
+
+.celebration-card:nth-child(2) .card-icon {
+  background: #e9eee4;
 }
 
 .celebration-card h3 {
@@ -458,26 +474,40 @@ section {
   background: var(--cream);
 }
 
-.gallery-placeholder {
-  max-width: 650px;
-  min-height: 250px;
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 950px;
   margin: auto;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 15px;
-
-  border: 2px dashed var(--sage);
-  border-radius: var(--radius);
-  background: var(--cream-light);
-  padding: 30px;
 }
 
-.gallery-placeholder p {
-  font-family: "Parisienne", cursive;
-  font-size: 2rem;
-  color: var(--plum);
+.gallery-item {
+  overflow: hidden;
+  border-radius: 18px;
+  border: 4px solid var(--cream-light);
+  box-shadow: var(--shadow);
+  aspect-ratio: 1 / 1;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+/* Mobile gallery */
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
 }
 
 /* 10. RSVP */
