@@ -89,6 +89,13 @@ body {
   }
 }
 
+.gallery-intro {
+  color: var(--brown);
+  font-style: italic;
+  margin: -15px auto 35px;
+  line-height: 1.8;
+}
+
 /* DESKTOP INVITATION FRAME */
 
 @media (min-width: 1024px) {
